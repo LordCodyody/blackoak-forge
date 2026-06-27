@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#A28658" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#A28658" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#A28658" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b261d"/>
+      <stop offset="100%" stop-color="#3D362A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#A28658" stroke-opacity="0.4" stroke-width="2"/>
+
+  <!-- anvil mark -->
+  <g fill="#A28658" transform="translate(486,150) scale(1.8)">
+    <rect x="20" y="22" width="74" height="15"/>
+    <polygon points="92,22 117,30 92,39"/>
+    <rect x="45" y="37" width="29" height="20"/>
+    <rect x="18" y="56" width="84" height="10" rx="1"/>
+  </g>
+
+  <text x="600" y="430" text-anchor="middle" font-family="'Oswald','Arial Narrow',sans-serif" font-size="92" font-weight="700" letter-spacing="6" fill="#DCDBDB">BLACKOAK FORGE</text>
+  <text x="600" y="492" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="36" fill="#A28658">Hand-forged tools, made to order</text>
+  <text x="600" y="558" text-anchor="middle" font-family="'Oswald',sans-serif" font-size="22" letter-spacing="8" fill="#DCDBDB" fill-opacity="0.6">TONGS · HAMMERS · PUNCHES · HARDY TOOLS</text>
+</svg>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackoak Forge — Hand-forged tools, made to order</title>
+  <meta name="description" content="Blackoak Forge is a small-batch blacksmith making traditional hand-forged tools — tongs, hammers, punches, and hardy tools — built to order, one at a time." />
+  <meta name="theme-color" content="#3D362A" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blackoak Forge — Hand-forged tools, made to order" />
+  <meta property="og:description" content="Traditional hand-forged blacksmith tools, made to order at low volume. Tongs, hammers, punches, hardy tools, and bespoke commissions." />
+  <meta property="og:image" content="og-image.svg" />
+
+  <!-- Favicon: inline anvil -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' fill='%233D362A'/%3E%3Cg fill='%23A28658'%3E%3Crect x='20' y='22' width='74' height='16'/%3E%3Cpolygon points='92,22 116,30 92,40'/%3E%3Crect x='44' y='38' width='30' height='20'/%3E%3Crect x='18' y='56' width='84' height='10'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Fonts (self-hosted — no external CDN dependency) -->
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ SVG SPRITE (tool line-art) ============ -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="t-hammer" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M40 58 H150 l18 11 v4 l-18 11 H40 Z" />
+        <rect x="70" y="62" width="16" height="16" rx="2" />
+        <path d="M98 84 C106 112 116 142 122 170" />
+        <path d="M111 169 q11 8 22 -2" />
+      </symbol>
+
+      <symbol id="t-tongs" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 36 C84 58 92 72 100 84 C112 100 132 150 150 178" />
+        <path d="M120 36 C116 58 108 72 100 84 C88 100 68 150 50 178" />
+        <path d="M80 36 q-12 7 -5 18" />
+        <path d="M120 36 q12 7 5 18" />
+        <circle cx="100" cy="84" r="6" fill="currentColor" stroke="none" />
+      </symbol>
+
+      <symbol id="t-punch" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M84 40 H116 L108 150 L100 170 L92 150 Z" />
+        <path d="M80 40 q20 -12 40 0" />
+        <path d="M100 46 V150" stroke-width="3" opacity=".7" />
+      </symbol>
+
+      <symbol id="t-hardy" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- hardy tool seated in the anvil: prongs on a base + square shank -->
+        <path d="M86 46 V110" />
+        <path d="M114 46 V110" />
+        <path d="M66 110 H134 V128 H66 Z" />
+        <path d="M90 128 H110 V152 H90 Z" />
+      </symbol>
+
+      <symbol id="t-flame" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M100 28 C128 64 150 86 150 120 a50 50 0 0 1 -100 0 C50 96 64 92 72 104 C70 78 84 52 100 28 Z" />
+        <path d="M100 150 c-16 0 -26 -12 -26 -26 0 -14 14 -20 18 -34 8 14 34 22 34 40 0 12 -10 20 -26 20 Z" opacity=".75" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Blackoak Forge home">
+        <svg class="brand-mark" viewBox="0 0 120 80" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="20" y="22" width="74" height="15" />
+            <polygon points="92,22 117,30 92,39" />
+            <rect x="45" y="37" width="29" height="20" />
+            <rect x="18" y="56" width="84" height="10" rx="1" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Blackoak Forge</span>
+          <span class="brand-tag">Est. — Small-batch smithing</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#tools">Tools</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#commission" class="nav-cta">Commission</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="embers" id="embers" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal">Hand-forged · Made to order · Low volume</p>
+        <h1 class="hero-title reveal">
+          Tools forged by hand,<br /><em>one at a time.</em>
+        </h1>
+        <p class="hero-lede reveal">
+          Blackoak Forge makes traditional blacksmith tools the slow way — drawn out under
+          the hammer, fitted by eye, and finished by hand. Tongs, hammers, punches and
+          hardy tools, each built to order and meant to outlast the maker who buys it.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#gallery">View the work</a>
+          <a class="btn btn-ghost" href="#commission">Commission a tool</a>
+        </div>
+        <ul class="hero-marks reveal" aria-label="What we stand for">
+          <li>Forged from solid stock</li>
+          <li><span aria-hidden="true">·</span></li>
+          <li>No castings, no shortcuts</li>
+          <li><span aria-hidden="true">·</span></li>
+          <li>Signed &amp; numbered</li>
+        </ul>
+      </div>
+      <a class="scroll-cue" href="#ethos" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ ETHOS ============ -->
+    <section class="ethos section" id="ethos">
+      <div class="wrap">
+        <div class="ethos-grid">
+          <div class="ethos-lead reveal">
+            <p class="eyebrow">The bench</p>
+            <h2>A small shop, a hot fire, and time enough to do it right.</h2>
+            <p class="ethos-copy">
+              Everything here is made in small runs or one-off — never mass produced. That means
+              the steel is chosen for the job, the heat is watched, and the tool that leaves the
+              shop is the one I'd want on my own bench. Fewer tools, made properly.
+            </p>
+          </div>
+          <ul class="value-list">
+            <li class="value reveal">
+              <svg class="value-ico" aria-hidden="true"><use href="#t-flame" /></svg>
+              <h3>Made to order</h3>
+              <p>Nothing sits on a shelf gathering dust. You tell me the work; I forge the tool for it.</p>
+            </li>
+            <li class="value reveal">
+              <svg class="value-ico" aria-hidden="true"><use href="#t-hammer" /></svg>
+              <h3>Forged, not cast</h3>
+              <p>Drawn and shaped from solid bar stock, so the grain runs with the tool — not against it.</p>
+            </li>
+            <li class="value reveal">
+              <svg class="value-ico" aria-hidden="true"><use href="#t-hardy" /></svg>
+              <h3>Built to last</h3>
+              <p>Properly heat-treated and dressed. Looked after, these are tools your apprentice inherits.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLS / CATALOGUE ============ -->
+    <section class="tools section" id="tools">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">The catalogue</p>
+          <h2>What comes off the anvil</h2>
+          <p class="section-sub">Standard patterns I make often. Every one is forged to order — tell me your
+            stock size and grip, and I'll fit it to your hand.</p>
+        </header>
+
+        <div class="tool-grid">
+          <article class="tool-card reveal">
+            <div class="tool-art"><svg aria-hidden="true"><use href="#t-tongs" /></svg></div>
+            <div class="tool-body">
+              <h3>Tongs</h3>
+              <p>Box-jaw, flat-bit, bolt and v-bit patterns. Riveted, tuned, and forged to grip your
+                stock without slipping.</p>
+              <div class="tool-foot">
+                <span class="price">Made to order · from $120</span>
+                <a class="tool-enquire" href="#commission" data-tool="Tongs">Enquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <div class="tool-art"><svg aria-hidden="true"><use href="#t-hammer" /></svg></div>
+            <div class="tool-body">
+              <h3>Hammers</h3>
+              <p>Cross-peen, rounding and straight-peen. Hand-dressed faces and a fitted hickory
+                handle hung true.</p>
+              <div class="tool-foot">
+                <span class="price">Made to order · from $180</span>
+                <a class="tool-enquire" href="#commission" data-tool="Hammer">Enquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <div class="tool-art"><svg aria-hidden="true"><use href="#t-punch" /></svg></div>
+            <div class="tool-body">
+              <h3>Punches &amp; Drifts</h3>
+              <p>Round, square and slot punches, plus matched drifts. Sized as a set or singly for
+                clean, repeatable holes.</p>
+              <div class="tool-foot">
+                <span class="price">From $45 · sets from $160</span>
+                <a class="tool-enquire" href="#commission" data-tool="Punches & Drifts">Enquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <div class="tool-art"><svg aria-hidden="true"><use href="#t-hardy" /></svg></div>
+            <div class="tool-body">
+              <h3>Hardy Tools</h3>
+              <p>Hot &amp; cold cuts, bending forks, fullers and bottom swages — ground to fit your
+                anvil's hardy hole exactly.</p>
+              <div class="tool-foot">
+                <span class="price">Made to order · from $90</span>
+                <a class="tool-enquire" href="#commission" data-tool="Hardy Tool">Enquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-card tool-card--feature reveal">
+            <div class="tool-art"><svg aria-hidden="true"><use href="#t-flame" /></svg></div>
+            <div class="tool-body">
+              <h3>Bespoke &amp; one-off</h3>
+              <p>Got a pattern from an old tool, a sketch, or a job nothing on the market fits? Bring it
+                to the fire and we'll work it out together.</p>
+              <div class="tool-foot">
+                <span class="price">Quoted per project</span>
+                <a class="tool-enquire" href="#commission" data-tool="Bespoke / one-off">Start a commission →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery section" id="gallery">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2>From the gallery</h2>
+          <p class="section-sub">A handful of pieces from the bench. Tap any plate to see it larger.</p>
+        </header>
+
+        <div class="filters reveal" role="tablist" aria-label="Filter gallery">
+          <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="tongs" aria-pressed="false">Tongs</button>
+          <button class="filter" data-filter="hammers" aria-pressed="false">Hammers</button>
+          <button class="filter" data-filter="punches" aria-pressed="false">Punches</button>
+          <button class="filter" data-filter="hardy" aria-pressed="false">Hardy</button>
+        </div>
+
+        <div class="plate-grid" id="plateGrid"><!-- plates injected by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="process section" id="process">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From enquiry to your bench</h2>
+          <p class="section-sub">Commissions are simple and unhurried. Here's the path every order takes.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-no">01</span>
+            <h3>Enquiry</h3>
+            <p>Send the form below with the tool, your stock sizes, and how you'll use it. No detail is too small.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">02</span>
+            <h3>Design &amp; quote</h3>
+            <p>I sketch the piece, confirm steel and dimensions, and send a fixed quote and a lead time.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">03</span>
+            <h3>At the forge</h3>
+            <p>Once you're happy, it goes in the fire. Forged from solid stock, then heat-treated for the work.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">04</span>
+            <h3>Finishing</h3>
+            <p>Dressed, sharpened or hung, and signed. I send photos before anything ships.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-no">05</span>
+            <h3>Delivery</h3>
+            <p>Wrapped well and posted, or collected from the shop. Each tool is numbered in the ledger.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMMISSION ============ -->
+    <section class="commission section" id="commission">
+      <div class="wrap commission-inner">
+        <div class="commission-copy reveal">
+          <p class="eyebrow">Commissions open</p>
+          <h2>Commission a tool</h2>
+          <p>Tell me what you need made. I take on a limited number of commissions at a time so each
+            gets proper attention — expect a reply within two working days with questions, a sketch,
+            or a quote.</p>
+          <ul class="commission-points">
+            <li>Typical lead time: <strong>3–6 weeks</strong>, depending on the queue.</li>
+            <li>Deposit secures your slot; balance due before shipping.</li>
+            <li>Worldwide shipping; local pickup in <strong>Greenville, SC</strong>.</li>
+          </ul>
+          <p class="commission-or">Prefer email? <a href="mailto:forge@blackoakforge.example">forge@blackoakforge.example</a></p>
+        </div>
+
+        <form class="commission-form reveal" id="commissionForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+            <span class="error" data-for="name"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <span class="error" data-for="email"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tool">Tool</label>
+              <select id="tool" name="tool" required>
+                <option value="" disabled selected>Choose one…</option>
+                <option>Tongs</option>
+                <option>Hammer</option>
+                <option>Punches &amp; Drifts</option>
+                <option>Hardy Tool</option>
+                <option>Bespoke / one-off</option>
+              </select>
+              <span class="error" data-for="tool"></span>
+            </div>
+            <div class="field">
+              <label for="qty">Quantity</label>
+              <input type="number" id="qty" name="qty" min="1" value="1" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="timeline">Timeline</label>
+              <select id="timeline" name="timeline">
+                <option>No rush</option>
+                <option>Within 1 month</option>
+                <option>Within 2–3 months</option>
+                <option>Specific date (note below)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Budget range</label>
+              <select id="budget" name="budget">
+                <option>Open to your quote</option>
+                <option>Under $150</option>
+                <option>$150–$300</option>
+                <option>$300–$600</option>
+                <option>$600+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="details">Details</label>
+            <textarea id="details" name="details" rows="5" placeholder="Stock sizes, the work it's for, a pattern you're copying, finish preferences…" required></textarea>
+            <span class="error" data-for="details"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send commission request</button>
+          <p class="form-note">This is a demo form — replace the endpoint to receive submissions. Nothing is sent yet.</p>
+
+          <div class="form-success" id="formSuccess" role="status" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p>Thanks — your request is ready to send. I'll be in touch within two working days.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="wrap about-inner">
+        <div class="about-art reveal" aria-hidden="true">
+          <div class="about-emblem">
+            <svg viewBox="0 0 120 80"><g fill="currentColor">
+              <rect x="20" y="22" width="74" height="15" />
+              <polygon points="92,22 117,30 92,39" />
+              <rect x="45" y="37" width="29" height="20" />
+              <rect x="18" y="56" width="84" height="10" rx="1" />
+            </g></svg>
+            <span>Blackoak Forge</span>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">The maker</p>
+          <h2>Hello from the shop</h2>
+          <p>Blackoak Forge is a one-person shop. I started making my own tongs because the ones I
+            could buy never quite fit the work — and somewhere between the first ugly pair and the
+            hundredth good one, it became the thing I do.</p>
+          <p>I work mostly in plain high-carbon and tool steels, forged on a fire and finished at the
+            bench. I keep volume low on purpose: it's the only way I know to keep the quality where
+            I want it and to actually talk to the people I'm making for.</p>
+          <p>If you've got a tool in mind, I'd love to hear about it.</p>
+          <p class="signature">— The smith at Blackoak</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Blackoak Forge home">
+          <svg class="brand-mark" viewBox="0 0 120 80" aria-hidden="true"><g fill="currentColor">
+            <rect x="20" y="22" width="74" height="15" />
+            <polygon points="92,22 117,30 92,39" />
+            <rect x="45" y="37" width="29" height="20" />
+            <rect x="18" y="56" width="84" height="10" rx="1" />
+          </g></svg>
+          <span class="brand-text"><span class="brand-name">Blackoak Forge</span></span>
+        </a>
+        <p>Traditional hand-forged tools, made to order in Greenville, South Carolina.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Site">
+        <h4>Shop</h4>
+        <a href="#tools">Tools</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#commission">Commission</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Studio">
+        <h4>Studio</h4>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="mailto:forge@blackoakforge.example">Email</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Find the fire</h4>
+        <a href="#" rel="noopener">Instagram</a>
+        <a href="#" rel="noopener">YouTube</a>
+        <a href="mailto:forge@blackoakforge.example">forge@blackoakforge.example</a>
+      </div>
+    </div>
+
+    <div class="wrap footer-base">
+      <p>&copy; <span id="year">2026</span> Blackoak Forge. <span class="muted">Placeholder name &amp; details — demo site.</span></p>
+      <p class="muted">Forged by hand · Built to last</p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <figure class="lb-figure">
+      <div class="lb-art" id="lbArt"></div>
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
